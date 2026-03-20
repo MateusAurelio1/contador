@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- PWA: comportamento de app nativo -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Contador">
+  <meta name="theme-color" content="#060D1A">
+
+  <!-- Ícone para iOS (que ignora o manifest) -->
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+  <!-- Manifest PWA -->
+  <link rel="manifest" href="manifest.json">
+
+  <title>Contador</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ══ TOPO ══════════════════════════════════════════════════ -->
+  <div class="top-bar">
+    <div class="top-glow"></div>
+    <div class="top-glow-dim"></div>
+    <div class="top-header">
+      <span class="top-title">CONTADOR</span>
+    </div>
+  </div>
+
+  <!-- ══ BARRA DE ABAS ══════════════════════════════════════════ -->
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="trocarAba(0, this)">⊞ CONTAGEM</button>
+    <button class="tab-btn"        onclick="trocarAba(1, this)">≡ REGISTROS</button>
+  </div>
+  <div class="tab-divider"></div>
+
+  <!-- ══ CONTEÚDO ═══════════════════════════════════════════════ -->
+  <div class="content">
+
+    <!-- ── ABA CONTAGEM ──────────────────────────────────────── -->
+    <div class="pane active" id="pane-cnt">
+
+      <div class="cnt-wrap">
+        <div class="val-label">VALOR ATUAL</div>
+        <div class="val-box" id="val-box">
+          <div class="val-box-bar" id="val-bar"></div>
+          <div class="val-number" id="val-num">0</div>
+        </div>
+        <div class="status-row">
+          <span class="status-badge" id="status-badge">● NEUTRO</span>
+          <span class="ops-badge"    id="ops-badge">OPS: 0</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="btn-grid">
+        <button class="lx-btn btn-inc" onclick="incrementar(event)">
+          <div class="lx-btn-bar"></div>
+          <div class="lx-btn-body">＋ 1</div>
+        </button>
+        <button class="lx-btn btn-dec" onclick="decrementar(event)">
+          <div class="lx-btn-bar"></div>
+          <div class="lx-btn-body">－ 1</div>
+        </button>
+        <button class="lx-btn btn-rst btn-full" onclick="resetar(event)">
+          <div class="lx-btn-bar"></div>
+          <div class="lx-btn-body">RESETAR</div>
+        </button>
+      </div>
+
+      <div class="save-section">
+        <div class="save-label">IDENTIFICAR E SALVAR</div>
+        <div class="input-wrap">
+          <span class="input-icon">›</span>
+          <input
+            class="save-input"
+            id="save-input"
+            type="text"
+            placeholder="Nome desta contagem..."
+            autocomplete="off"
+            autocorrect="off"
+            onkeydown="if(event.key === 'Enter') salvar()"
+          >
+        </div>
+        <button class="lx-btn btn-sav" onclick="salvar(event)">
+          <div class="lx-btn-bar"></div>
+          <div class="lx-btn-body">💾  SALVAR CONTAGEM</div>
+        </button>
+        <p class="save-hint">dica: pressione Enter para salvar rapidamente</p>
+      </div>
+
+    </div>
+
+    <!-- ── ABA REGISTROS ─────────────────────────────────────── -->
+    <div class="pane" id="pane-reg">
+
+      <div class="reg-header">
+        <div>
+          <div class="reg-title">REGISTROS</div>
+          <div class="reg-count" id="reg-count">0 registros</div>
+        </div>
+        <button class="btn-clear" onclick="limparTudo()">LIMPAR TUDO</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="cards-container"></div>
+
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+
+  <!-- Registra o Service Worker para funcionamento offline -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js')
+        .then(() => console.log('Service Worker registrado!'))
+        .catch(err => console.warn('SW erro:', err));
+    }
+  </script>
+
+</body>
+</html>
